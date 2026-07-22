@@ -149,3 +149,27 @@ def exercise3():
         RMSE(n)
     else:
         raise ValueError(function + " is not supported.")
+    
+def sin(x, n):
+    sum = 0
+    for i in range(n):
+        sum += ((-1) ** i) * (x ** (2 * i + 1)) / math.factorial(2 * i + 1)
+    return sum
+
+def cos(x, n):
+    sum = 0
+    for i in range(n):
+        sum += ((-1) ** i) * (x ** (2 * i)) / math.factorial(2 * i)
+    return sum
+
+def sinh(x, n):
+    sum = 0
+    for i in range(n):
+        sum += (x ** (2 * i + 1)) / math.factorial(2 * i + 1)
+    return sum
+
+def cosh(x, n):
+    sum = 0
+    for i in range(n):
+        sum += (x ** (2 * i)) / math.factorial(2 * i)
+    return sum
