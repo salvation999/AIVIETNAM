@@ -173,3 +173,8 @@ def cosh(x, n):
     for i in range(n):
         sum += (x ** (2 * i)) / math.factorial(2 * i)
     return sum
+
+def md_nre_single(y, y_hat, n, p):
+    if (y < 0 or y_hat < 0):
+        raise ValueError("y and y_hat must be non-negative")
+    return (y ** (1/n) - y_hat ** (1/n)) ** p
