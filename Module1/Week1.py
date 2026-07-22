@@ -1,3 +1,6 @@
+import math
+
+
 def exercise1(tp, fp, fn):
     '''
     Calculate the precision, recall, and F1 score based on the tp, fp, and fn values.
@@ -53,3 +56,46 @@ def exercise1(tp, fp, fn):
     print("Recall: ", recall)
     print("F1 Score: ", f1_score)
     return None
+
+def is_number(n):
+    try:
+        float(n)
+    except ValueError:
+        return False
+    return True
+
+def sigmoid(x):
+    return 1 / (1 + math.exp(-x))
+
+def relu(x):
+    if (x < 0):
+        return 0
+    else:
+        return x
+    
+def elu(x, alpha = 0.01):
+    if (x < 0):
+        return alpha * (math.exp(x) - 1)
+    else:
+        return x
+
+def exercise2():
+    '''
+    This function to calculate sigmoid function or ReLU function or ELU function based on the user input.
+    The user can choose which function to calculate by entering the name of the function as a string.
+    The function will then prompt the user to enter the input value for the chosen function and will return the output value.
+    '''
+    x = input("Input x: ")
+    if (is_number(x) == False):
+        raise ValueError("x must be a number")
+    else:
+        x = float(x)
+    function = input("Input activation Function (sigmoid|relu|elu): ")
+    if (function == "sigmoid"):
+        print("Sigmoid: f(",x,") = ", sigmoid(x), sep="")
+    elif (function == "relu"):
+        print("ReLU: f(", x,") = ", relu(x), sep="")
+    elif (function == "elu"):
+        print("ELU: f(", x,") = ", elu(x), sep="")
+    else:
+        raise ValueError(function + " is not supported.")
