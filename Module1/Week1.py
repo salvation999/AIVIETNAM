@@ -1,5 +1,5 @@
 import math
-
+import random
 
 def exercise1(tp, fp, fn):
     '''
@@ -97,5 +97,55 @@ def exercise2():
         print("ReLU: f(", x,") = ", relu(x), sep="")
     elif (function == "elu"):
         print("ELU: f(", x,") = ", elu(x), sep="")
+    else:
+        raise ValueError(function + " is not supported.")
+    
+def MAE(n):
+    sum = 0
+    for i in range(n):
+        predicted = random.uniform(0, 10)
+        target = random.uniform(0, 10)
+        loss = abs(target - predicted)
+        print("loss name: MAE, sample: ", i, ", pred: ", predicted, ", target: ",target, ", loss: ", loss, sep="")
+        sum += loss
+    print("final MAE: ", sum/n, sep="")
+
+def MSE(n):
+    sum = 0
+    for i in range(n):
+        predicted = random.uniform(0, 10)
+        target = random.uniform(0, 10)
+        loss = (target - predicted) ** 2
+        print("loss name: MSE, sample: ", i, ", pred: ", predicted, ", target: ",target, ", loss: ", loss, sep="")
+        sum += loss
+    print("final MSE: ", sum/n, sep="")
+
+def RMSE(n):
+    sum = 0
+    for i in range(n):
+        predicted = random.uniform(0, 10)
+        target = random.uniform(0, 10)
+        loss = (target - predicted) ** 2
+        print("loss name: RMSE, sample: ", i, ", pred: ", predicted, ", target: ",target, ", loss: ", loss, sep="")
+        sum += loss
+    print("final RMSE: ", math.sqrt(sum/n), sep="")
+
+def exercise3():
+    '''
+    This function to calculate MAE or MSE or RMSE based on the user input.
+    The user can choose which function to calculate by entering the name of the function as a string.
+    The function will then prompt the user to enter the number of samples to generate and will return the output value.
+    '''
+    n = input("Input n: ")
+    if (n.isnumeric() == False):
+        raise ValueError("n must be a positive integer")
+    n = int(n)
+    function = input("Input loss name: ")
+    if (function == "MAE"):
+        MAE(n)
+    elif (function == "MSE"):
+        MSE(n)
+    elif (function == "RMSE"):
+        RMSE(n)
     else:
         raise ValueError(function + " is not supported.")
