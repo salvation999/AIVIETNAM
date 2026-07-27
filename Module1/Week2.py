@@ -12,4 +12,13 @@ def exercise_1():
             result.append(max(temp))
             temp.pop(0)
     print("The result is: ", result)
-        
+
+def exercise_2(s):
+    result = {}
+    for i in s:
+        if i not in result:
+            result[i] = 1;
+        else:
+            result[i] += 1;
+    result = dict(sorted(result.items(), key = lambda item: (item[1], item[0])))
+    print(result)
