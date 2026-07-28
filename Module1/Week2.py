@@ -22,3 +22,16 @@ def exercise_2(s):
             result[i] += 1;
     result = dict(sorted(result.items(), key = lambda item: (item[1], item[0])))
     print(result)
+
+def exercise_3(file_path):
+    result = {}
+    with open(file_path, 'r') as f:
+        for line in f:
+            words = line.split()
+            for word in words:
+                if word not in result:
+                    result[word] = 1
+                else:
+                    result[word] += 1
+    result = dict(sorted(result.items(), key = lambda item: (item[1], item[0])))
+    print(result)
