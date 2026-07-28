@@ -35,3 +35,20 @@ def exercise_3(file_path):
                     result[word] += 1
     result = dict(sorted(result.items(), key = lambda item: (item[1], item[0])))
     print(result)
+
+def exercise_4(str1, str2):
+    array = []
+    for i in range(len(str2)+1):
+        array.append([None] * (len(str1) + 1))
+    for i in range(len(str1)+1):
+        array[0][i] = i
+    for i in range(len(str2)+1):
+        array[i][0] = i
+    for i in range(1, len(str2)+1):
+        for j in range(1, len(str1)+1):
+            if array[i][j] is None:
+                if str1[j-1] == str2[i-1]:
+                    array[i][j] = min(array[i-1][j] + 1, array[i][j-1] + 1, array[i-1][j-1])
+                else:
+                    array[i][j] = min(array[i-1][j] + 1, array[i][j-1] + 1, array[i-1][j-1] + 1)
+    print("The Levenshtein distance is: ", array[len(str2)][len(str1)])
