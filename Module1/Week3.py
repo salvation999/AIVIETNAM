@@ -88,3 +88,45 @@ class Ward():
         if count == 0:
             return 0
         return total_age // count
+
+class Stack():
+    def __init__(self, capacity):
+        self.items = []
+        self.capacity = capacity
+    def is_empty(self):
+        return len(self.items) == 0
+    def is_full(self):
+        return len(self.items) == self.capacity
+    def pop(self):
+        if self.is_empty():
+            raise Exception("Stack is empty")
+        return self.items.pop()
+    def push(self, value):
+        if self.is_full():
+            raise Exception("Stack is full")
+        self.items.append(value)
+    def top(self):
+        if self.is_empty():
+            raise Exception("Stack is empty")
+        return self.items[-1]
+
+class Queue():
+    def __init__(self, capacity):
+        self.items = []
+        self.capacity = capacity
+    def is_empty(self):
+        return len(self.items) == 0
+    def is_full(self):
+        return len(self.items) == self.capacity
+    def dequeue(self):
+        if self.is_empty():
+            raise Exception("Queue is empty")
+        return self.items.pop(0)
+    def enqueue(self, value):
+        if self.is_full():
+            raise Exception("Queue is full")
+        self.items.append(value)
+    def front(self):
+        if self.is_empty():
+            raise Exception("Queue is empty")
+        return self.items[0]
